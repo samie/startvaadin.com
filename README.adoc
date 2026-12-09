@@ -48,6 +48,13 @@ Link: https://pro.startvaadin.com/template/mobile
 
 image::docs/templates/mobile.png[Mobile App template,link="docs/templates/mobile.png"]
 
+=== Widget Sink
+
+Every free Vaadin component as live samples, with their source, docs and related samples.
+Link: https://pro.startvaadin.com/template/widgetsink
+
+image::docs/templates/widgetsink.png[Widget Sink template,link="docs/templates/widgetsink.png"]
+
 The screenshots are written by the template test gate
 (`start-site/e2e/examples/check.sh <id>`, see link:start-site/e2e/README.md[the e2e
 README]) every time it runs, so a template change and its updated screenshot go in the
