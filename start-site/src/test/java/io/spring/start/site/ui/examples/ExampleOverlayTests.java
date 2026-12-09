@@ -78,6 +78,23 @@ class ExampleOverlayTests {
 			.contains("description = \"Notes from \\\"the field\\\" for teams\"");
 	}
 
+	@Test
+	void widgetSinkOverlayMirrorsJavaSourcesIntoResources(@TempDir Path project) throws Exception {
+		this.overlay.apply(project, ExampleCatalog.find("widgetsink"), project("x.y"));
+		Path source = project.resolve("src/main/java/x/y/samples/button/ButtonVariants.java");
+		Path mirror = project.resolve("src/main/resources/sources/x/y/samples/button/ButtonVariants.java");
+		assertThat(mirror).isRegularFile();
+		assertThat(Files.readString(mirror)).isEqualTo(Files.readString(source))
+			.contains("package x.y.samples.button;");
+		assertThat(project.resolve("src/main/resources/sources/x/y/WidgetSinkTest.java")).doesNotExist();
+	}
+
+	@Test
+	void otherOverlaysDoNotMirrorSources(@TempDir Path project) throws Exception {
+		this.overlay.apply(project, ExampleCatalog.find("helloworld"), project("x.y"));
+		assertThat(project.resolve("src/main/resources/sources")).doesNotExist();
+	}
+
 	private static ExampleOverlay.Project project(String packageName) {
 		return new ExampleOverlay.Project(packageName, "Demo", "A demo project");
 	}

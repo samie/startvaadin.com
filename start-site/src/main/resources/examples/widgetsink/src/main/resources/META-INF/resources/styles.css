@@ -1,0 +1,428 @@
+/*
+  Widget Sink styles on top of Aura: a calm, dense tool for developers. Colour has
+  one meaning, the category, shown on its icon; everything else uses Aura's neutral
+  tokens, so light and dark need no extra rules.
+*/
+
+html {
+  /* Narrowest card before the card grid drops a column */
+  --app-card-min-width: 15rem;
+  /* Longest line of running text, for easy reading on a wide screen */
+  --app-text-max-width: 60rem;
+  /* Width of the related-samples column beside a sample */
+  --app-aside-width: 16rem;
+  /* Narrowest the example and source get before the aside moves under them */
+  --app-sample-min-width: 28rem;
+  /* Size of the coloured category tiles */
+  --app-tile-size: 1.25rem;
+}
+
+/* Drawer: the logo that leads home and the sample search above the menu */
+.drawer-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vaadin-gap-m);
+  padding: var(--vaadin-padding-m);
+}
+
+.drawer-menu {
+  flex: 1;
+}
+
+/* The drawer stays open beside the content; the toggle is only for the overlay drawer of a narrow screen */
+vaadin-app-layout:not([overlay]) vaadin-drawer-toggle {
+  display: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--vaadin-gap-s);
+  color: inherit;
+  font-size: var(--aura-font-size-l, 1rem);
+  font-weight: var(--aura-font-weight-semibold, 600);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand vaadin-icon {
+  color: var(--aura-accent-text-color);
+}
+
+.navbar-tools {
+  display: flex;
+  flex: 1;
+  align-items: end;
+  justify-content: end;
+  gap: var(--vaadin-gap-s);
+  min-width: 0;
+  padding: var(--vaadin-padding-xs) var(--vaadin-padding-m);
+}
+
+.search {
+  width: 100%;
+}
+
+/* Category icons in the drawer, in their category's colour */
+.category-icon {
+  color: var(--aura-accent-text-color);
+}
+
+/* A category's icon on a small tile tinted with its colour */
+.category-tile {
+  box-sizing: content-box;
+  flex: none;
+  --vaadin-icon-size: var(--app-tile-size);
+  padding: var(--vaadin-padding-s);
+  border: 1px solid var(--aura-accent-border-color);
+  border-radius: var(--vaadin-radius-m);
+  background: var(--aura-accent-surface);
+  color: var(--aura-accent-text-color);
+}
+
+.page {
+  padding: var(--vaadin-padding-l);
+  box-sizing: border-box;
+}
+
+/* Pages use the whole width; only running text keeps a readable line length */
+.page > p,
+.page > vaadin-markdown {
+  max-width: var(--app-text-max-width);
+}
+
+/* Sections of cards take the full width instead of the width of their content */
+.page > section {
+  align-self: stretch;
+}
+
+.page h1 {
+  margin: 0;
+}
+
+.page h2 {
+  font-size: var(--aura-font-size-l, 1.125rem);
+  margin-block: var(--vaadin-gap-l) var(--vaadin-gap-s);
+}
+
+.page > * {
+  max-width: 100%;
+}
+
+
+.secondary {
+  color: var(--vaadin-text-color-secondary);
+  margin: 0;
+}
+
+.category-heading,
+.title-with-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--vaadin-gap-m);
+}
+
+.view-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vaadin-gap-m);
+  width: 100%;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--app-card-min-width), 100%), 1fr));
+  gap: var(--vaadin-gap-m);
+}
+
+.card-link {
+  display: grid;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link vaadin-card {
+  height: 100%;
+}
+
+/* A topic or sample card is a title and one line; it lightens a little under the pointer */
+.card-link:hover .topic-card,
+.card-link:focus-visible .topic-card {
+  --aura-surface-level: 2;
+}
+
+
+/* Java class, tag and version under a topic's or sample's title */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vaadin-gap-xs) var(--vaadin-gap-m);
+  font-size: var(--aura-font-size-s, 0.875rem);
+  color: var(--vaadin-text-color-secondary);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vaadin-gap-s) var(--vaadin-gap-l);
+}
+
+.sample-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--vaadin-gap-m);
+}
+
+/* The example and source take the room; the aside sits beside them, or under them when narrow */
+.sample-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--vaadin-gap-xl);
+  width: 100%;
+}
+
+.sample-main {
+  flex: 999 1 min(var(--app-sample-min-width), 100%);
+  min-width: 0;
+}
+
+.sample-aside {
+  flex: 0 0 var(--app-aside-width);
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--vaadin-padding-m) var(--vaadin-padding-l);
+  border-radius: var(--vaadin-radius-l);
+  background: var(--vaadin-background-container);
+}
+
+.sample-aside h2 {
+  font-size: var(--aura-font-size-m, 0.875rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vaadin-text-color-secondary);
+}
+
+.sample-aside h2:first-child {
+  margin-top: 0;
+}
+
+.sample-aside ul {
+  margin: 0;
+  padding-inline-start: var(--vaadin-padding-l);
+}
+
+.sample-aside li {
+  margin-block: var(--vaadin-gap-xs);
+}
+
+.sample-aside /* Java class, tag and version under a topic's or sample's title */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vaadin-gap-xs) var(--vaadin-gap-m);
+  font-size: var(--aura-font-size-s, 0.875rem);
+  color: var(--vaadin-text-color-secondary);
+}
+
+.links {
+  flex-direction: column;
+}
+
+/* The live example on a plain stage */
+.sample-stage {
+  padding: var(--vaadin-padding-l);
+  border: 1px solid var(--vaadin-border-color-secondary);
+  border-radius: var(--vaadin-radius-l);
+  overflow: auto;
+}
+
+.sample-main vaadin-split-layout {
+  min-height: 24rem;
+}
+
+.source-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vaadin-gap-s);
+  min-width: 0;
+}
+
+.source {
+  margin: 0;
+  padding: var(--vaadin-padding-m);
+  border-radius: var(--vaadin-radius-m);
+  background: var(--vaadin-background-container);
+  font-size: var(--aura-font-size-s, 0.875rem);
+  line-height: 1.5;
+  tab-size: 4;
+  overflow: auto;
+  max-height: 70vh;
+}
+
+/* Helpers that some samples use to make their layout visible */
+.layout-demo,
+.demo-box,
+.drop-zone {
+  border: 1px dashed var(--aura-accent-border-color);
+  border-radius: var(--vaadin-radius-m);
+  background: var(--aura-accent-surface);
+}
+
+.demo-box {
+  padding: var(--vaadin-padding-m);
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.drop-zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: var(--vaadin-gap-s);
+  min-height: 6rem;
+  padding: var(--vaadin-padding-m);
+}
+
+.drop-zone > span:first-child {
+  flex-basis: 100%;
+  font-weight: var(--aura-font-weight-medium, 500);
+}
+
+.drop-zone vaadin-badge {
+  cursor: grab;
+}
+
+.card-media {
+  display: grid;
+  place-items: center;
+  height: 8rem;
+  background: var(--aura-accent-surface);
+  color: var(--aura-accent-text-color);
+  --vaadin-icon-size: 3rem;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--vaadin-gap-s);
+  margin-top: var(--vaadin-gap-m);
+}
+
+.icon-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--vaadin-gap-xs);
+  padding: var(--vaadin-padding-s);
+  border-radius: var(--vaadin-radius-m);
+  background: var(--vaadin-background-container);
+  font-size: var(--aura-font-size-xs, 0.75rem);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.icon-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vaadin-gap-l);
+}
+
+.icon-large {
+  --vaadin-icon-size: 2.5rem;
+}
+
+.icon-red {
+  color: var(--aura-red);
+}
+
+.icon-yellow {
+  color: var(--aura-yellow);
+}
+
+.icon-green {
+  color: var(--aura-green);
+}
+
+.icon-blue {
+  color: var(--aura-blue);
+}
+
+.icon-purple {
+  color: var(--aura-purple);
+}
+
+
+.html-table {
+  border-collapse: collapse;
+}
+
+.html-table :is(th, td) {
+  padding: var(--vaadin-padding-xs) var(--vaadin-padding-m);
+  border-bottom: 1px solid var(--vaadin-border-color-secondary);
+  text-align: start;
+}
+
+/* The source view: Show imports and Copy above the code */
+.source-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vaadin-gap-m);
+}
+
+/* Java syntax colours, from Aura's palette text colours so they read in light and dark */
+.tok-keyword {
+  color: var(--aura-purple-text);
+}
+
+.tok-string {
+  color: var(--aura-green-text);
+}
+
+.tok-number {
+  color: var(--aura-blue-text);
+}
+
+.tok-annotation {
+  color: var(--aura-orange-text);
+}
+
+.tok-comment {
+  color: var(--vaadin-text-color-secondary);
+  font-style: italic;
+}
+
+/* A sample's event log: what its listeners heard, newest first */
+.event-log {
+  margin-top: var(--vaadin-gap-l);
+  padding: var(--vaadin-padding-s) var(--vaadin-padding-m);
+  border-radius: var(--vaadin-radius-m);
+  background: var(--vaadin-background-container);
+  font-size: var(--aura-font-size-s, 0.875rem);
+}
+
+.event-log-title {
+  color: var(--vaadin-text-color-secondary);
+  font-weight: var(--aura-font-weight-medium, 500);
+}
+
+.event-log ul {
+  margin: var(--vaadin-gap-xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-log li {
+  display: flex;
+  gap: var(--vaadin-gap-m);
+}
+
+.event-time {
+  color: var(--vaadin-text-color-secondary);
+  font-variant-numeric: tabular-nums;
+}
