@@ -24,7 +24,10 @@ public final class ExampleCatalog {
 					List.of("svg-visualizations")),
 			new Example("mobile", "Mobile App",
 					"Bottom tabs, drill-down views and push notifications, installable as a PWA.",
-					List.of("vaadin-webpush")));
+					List.of("vaadin-webpush")),
+			new Example("widgetsink", "Widget Sink",
+					"Every free Vaadin component as live samples, with their source, docs and related samples.",
+					List.of(), true));
 
 	private ExampleCatalog() {
 	}

@@ -13,7 +13,8 @@ Usage:
   sync-back.py <id> --check     exit 1 if the project was edited since the snapshot
 
 Synced: everything under src/main/java and src/test/java (except the generated
-application class and its test), src/main/resources (except application.*), and
+application class and its test), src/main/resources (except application.* and the
+sources/ mirror of src/main/java), and
 src/main/frontend (except generated/). Files missing from the project are removed
 from the template. In text files the project's package, description and name (from
 its pom) go back to `{{package}}`, `{{description}}` and `{{name}}`; binary files are
@@ -36,7 +37,8 @@ GENERATED = {
     "src/main/java/__pkg__/AppShell.java": REPO / "start-site/src/main/resources/vaadin/app-shell/AppShell.java",
     "src/main/resources/META-INF/resources/styles.css": REPO / "start-site/src/main/resources/vaadin/app-shell/styles.css",
 }
-EXCLUDED_RESOURCES = re.compile(r"^application(-[^/]*)?\.(properties|ya?ml)$|^vaadin-featureflags\.properties$")
+# sources/ is the generator's copy of src/main/java for templates that show their own code
+EXCLUDED_RESOURCES = re.compile(r"^application(-[^/]*)?\.(properties|ya?ml)$|^vaadin-featureflags\.properties$|^sources/")
 
 
 def project_dir(template_id):

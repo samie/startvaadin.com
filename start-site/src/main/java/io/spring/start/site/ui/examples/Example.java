@@ -15,12 +15,18 @@ import java.util.List;
  * @param title display title
  * @param description short description
  * @param dependencies catalog dependency ids this example requires
+ * @param mirrorSources whether the example's Java sources are also copied to
+ * {@code src/main/resources/sources/}, so the running app can show its own code
  * @author Sami Ekblad
  */
-public record Example(String id, String title, String description, List<String> dependencies) {
+public record Example(String id, String title, String description, List<String> dependencies, boolean mirrorSources) {
 
 	public Example {
 		dependencies = List.copyOf(dependencies);
+	}
+
+	public Example(String id, String title, String description, List<String> dependencies) {
+		this(id, title, description, dependencies, false);
 	}
 
 	/**

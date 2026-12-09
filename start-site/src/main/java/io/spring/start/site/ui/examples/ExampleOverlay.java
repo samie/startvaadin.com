@@ -22,7 +22,9 @@ import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
  * {@code classpath:/examples/<id>/} mirroring the target layout; the {@code __pkg__} path
  * segment is replaced with the project package. Inside text files, {@code {{package}}} is
  * replaced with the package, and {@code {{name}}} and {@code {{description}}} with the
- * project's name and description, escaped for use inside a Java string literal.
+ * project's name and description, escaped for use inside a Java string literal. When the
+ * example {@linkplain Example#mirrorSources() mirrors its sources}, each Java source is
+ * also written under {@code src/main/resources/sources/}, so the app can show it.
  *
  * @author Sami Ekblad
  */
@@ -37,6 +39,10 @@ public final class ExampleOverlay {
 	private static final String DESCRIPTION_TOKEN = "{{description}}";
 
 	private static final String TEMPLATE_SUFFIX = ".tmpl";
+
+	private static final String JAVA_SOURCES = "src/main/java/";
+
+	private static final String MIRRORED_SOURCES = "src/main/resources/sources/";
 
 	private final PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
 
@@ -53,7 +59,7 @@ public final class ExampleOverlay {
 				if (relative.isEmpty() || isDirectory(resource, relative)) {
 					continue;
 				}
-				writeFile(projectRoot, resource, relative, project);
+				writeFile(projectRoot, resource, relative, project, example.mirrorSources());
 			}
 		}
 		catch (IOException ex) {
@@ -61,26 +67,35 @@ public final class ExampleOverlay {
 		}
 	}
 
-	private void writeFile(Path projectRoot, Resource resource, String relative, Project project) throws IOException {
+	private void writeFile(Path projectRoot, Resource resource, String relative, Project project, boolean mirrorSources)
+			throws IOException {
 		String target = relative.replace(PACKAGE_SEGMENT, project.packageName().replace('.', '/'));
 		if (target.endsWith(TEMPLATE_SUFFIX)) {
 			target = target.substring(0, target.length() - TEMPLATE_SUFFIX.length());
 		}
-		Path path = projectRoot.resolve(target);
-		Files.createDirectories(path.getParent());
 		try (InputStream input = resource.getInputStream()) {
 			byte[] bytes = input.readAllBytes();
 			String text = decodeUtf8(bytes);
 			if (text != null) {
-				Files.writeString(path,
-						text.replace(PACKAGE_TOKEN, project.packageName())
-							.replace(NAME_TOKEN, javaString(project.name()))
-							.replace(DESCRIPTION_TOKEN, javaString(project.description())));
+				text = text.replace(PACKAGE_TOKEN, project.packageName())
+					.replace(NAME_TOKEN, javaString(project.name()))
+					.replace(DESCRIPTION_TOKEN, javaString(project.description()));
+				write(projectRoot.resolve(target), text);
+				if (mirrorSources && target.startsWith(JAVA_SOURCES) && target.endsWith(".java")) {
+					write(projectRoot.resolve(MIRRORED_SOURCES + target.substring(JAVA_SOURCES.length())), text);
+				}
 			}
 			else {
+				Path path = projectRoot.resolve(target);
+				Files.createDirectories(path.getParent());
 				Files.write(path, bytes);
 			}
 		}
+	}
+
+	private static void write(Path path, String text) throws IOException {
+		Files.createDirectories(path.getParent());
+		Files.writeString(path, text);
 	}
 
 	private static String javaString(String value) {
