@@ -118,6 +118,11 @@ test('the drawer has the logo that leads home, then the search, then the menu', 
   const search = await drawer.getByRole('combobox', { name: 'Search samples' }).boundingBox();
   const menu = await drawer.locator('vaadin-side-nav').boundingBox();
   expect(logo.y).toBeLessThan(search.y);
+  const version = drawer.locator('.brand .version');
+  await expect(version, 'the Vaadin version follows the name').toHaveText(/^\d+\.\d+\.\d+/);
+  const name = await drawer.locator('.brand').getByText('Widget Sink', { exact: true }).boundingBox();
+  const versionBox = await version.boundingBox();
+  expect(versionBox.x).toBeGreaterThan(name.x + name.width - 1);
   expect(search.y).toBeLessThan(menu.y);
 
   await drawer.getByRole('combobox', { name: 'Search samples' }).fill('lazy data');

@@ -15,6 +15,7 @@ import com.vaadin.flow.component.html.ListItem;
 import com.vaadin.flow.component.html.Pre;
 import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.router.RouterLink;
+import com.vaadin.flow.server.Platform;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -143,6 +144,16 @@ class WidgetSinkTest {
 
 		assertTrue(this.window.find(Code.class).withText("com.vaadin.flow.component.grid.Grid").exists());
 		assertTrue(this.window.find(Code.class).withText("<vaadin-grid>").exists());
+	}
+
+	@Test
+	void theLogoShowsTheVaadinVersionTheAppRunsOn() {
+		String version = Platform.getVaadinVersion().orElseThrow();
+		RouterLink logo = this.window.find(RouterLink.class)
+			.withCondition((link) -> link.getElement().getTextRecursively().startsWith("Widget Sink"))
+			.single();
+
+		assertEquals("Widget Sink" + version, logo.getElement().getTextRecursively());
 	}
 
 	@Test

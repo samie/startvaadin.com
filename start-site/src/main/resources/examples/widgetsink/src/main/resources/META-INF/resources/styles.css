@@ -49,6 +49,14 @@ vaadin-app-layout:not([overlay]) vaadin-drawer-toggle {
   color: var(--aura-accent-text-color);
 }
 
+/* The Vaadin version after the name: quiet, secondary text */
+.brand .version {
+  color: var(--vaadin-text-color-secondary);
+  font-size: var(--aura-font-size-s, 0.875rem);
+  font-weight: var(--aura-font-weight-regular, 400);
+  font-variant-numeric: tabular-nums;
+}
+
 .navbar-tools {
   display: flex;
   flex: 1;

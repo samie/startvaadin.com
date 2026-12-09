@@ -16,10 +16,11 @@ import com.vaadin.flow.component.orderedlayout.Scroller;
 import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.router.RouterLink;
+import com.vaadin.flow.server.Platform;
 
 /**
  * The app's frame: the light/dark setting on top, and the drawer with the logo that
- * leads home, the sample search, and every category, component and sample as a tree.
+ * leads home and the Vaadin version the app runs on, the sample search, and every category, component and sample as a tree.
  * The drawer toggle shows only where the drawer opens over the content (styles.css). side-nav-keys.js adds the arrow keys of a tree to it.
  */
 @JavaScript("context://side-nav-keys.js")
@@ -28,6 +29,11 @@ public class WidgetSinkLayout extends AppLayout {
 	public WidgetSinkLayout() {
 		RouterLink brand = new RouterLink(HomeView.class);
 		brand.add(VaadinIcon.CUBES.create(), new Span("Widget Sink"));
+		Platform.getVaadinVersion().ifPresent((version) -> {
+			Span versionLabel = new Span(version);
+			versionLabel.addClassName("version");
+			brand.add(versionLabel);
+		});
 		brand.addClassName("brand");
 		Header drawerHeader = new Header(brand, search());
 		drawerHeader.addClassName("drawer-header");
