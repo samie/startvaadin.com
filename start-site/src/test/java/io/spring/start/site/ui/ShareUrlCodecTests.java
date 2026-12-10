@@ -53,6 +53,7 @@ class ShareUrlCodecTests {
 		original.setJavaVersion("21");
 		original.setConfigurationFileFormat("yaml");
 		original.setExampleId("dashboard");
+		original.setServerPort(9090);
 		original.setDependencies(new LinkedHashSet<>(java.util.List.of("web", "actuator", "data-jpa")));
 
 		String fragment = ShareUrlCodec.encode(original);
@@ -71,7 +72,20 @@ class ShareUrlCodecTests {
 		assertThat(restored.getJavaVersion()).isEqualTo("21");
 		assertThat(restored.getConfigurationFileFormat()).isEqualTo("yaml");
 		assertThat(restored.getExampleId()).isEqualTo("dashboard");
+		assertThat(restored.getServerPort()).isEqualTo(9090);
 		assertThat(restored.getDependencies()).containsExactly("web", "actuator", "data-jpa");
+	}
+
+	@Test
+	void theDefaultServerPortStaysOutOfTheLinkAndOldLinksGetIt() {
+		InitializrFormModel model = new InitializrFormModel();
+		model.setType("maven-project");
+		assertThat(ShareUrlCodec.encode(model)).doesNotContain("serverPort");
+
+		InitializrFormModel restored = new InitializrFormModel();
+		restored.setServerPort(9090);
+		ShareUrlCodec.decodeInto("#!type=maven-project", restored);
+		assertThat(restored.getServerPort()).isEqualTo(InitializrFormModel.DEFAULT_SERVER_PORT);
 	}
 
 	@Test

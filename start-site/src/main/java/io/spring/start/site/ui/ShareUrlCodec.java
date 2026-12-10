@@ -45,6 +45,10 @@ public final class ShareUrlCodec {
 		put(params, "javaVersion", model.getJavaVersion());
 		put(params, "configurationFileFormat", model.getConfigurationFileFormat());
 		put(params, "exampleId", model.getExampleId());
+		// The default port is left out, so share links stay short and old ones stay valid
+		if (model.getServerPort() != null && model.getServerPort() != InitializrFormModel.DEFAULT_SERVER_PORT) {
+			params.put("serverPort", String.valueOf(model.getServerPort()));
+		}
 		if (model.getDependencies() != null && !model.getDependencies().isEmpty()) {
 			params.put("dependencies", String.join(",", model.getDependencies()));
 		}
@@ -110,6 +114,7 @@ public final class ShareUrlCodec {
 		applyIfPresent(params, "javaVersion", model::setJavaVersion);
 		applyIfPresent(params, "configurationFileFormat", model::setConfigurationFileFormat);
 		applyIfPresent(params, "exampleId", model::setExampleId);
+		model.setServerPort(serverPort(params.get("serverPort")));
 		String dependencies = params.get("dependencies");
 		if (dependencies != null) {
 			Set<String> ids = new LinkedHashSet<>();
@@ -121,6 +126,15 @@ public final class ShareUrlCodec {
 			model.setDependencies(ids);
 		}
 		return true;
+	}
+
+	private static int serverPort(String value) {
+		try {
+			return (value != null) ? Integer.parseInt(value.trim()) : InitializrFormModel.DEFAULT_SERVER_PORT;
+		}
+		catch (NumberFormatException ex) {
+			return InitializrFormModel.DEFAULT_SERVER_PORT;
+		}
 	}
 
 	private static void put(Map<String, String> params, String key, String value) {

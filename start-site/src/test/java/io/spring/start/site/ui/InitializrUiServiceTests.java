@@ -97,6 +97,37 @@ class InitializrUiServiceTests {
 	}
 
 	@Test
+	void generatedPropertiesSetTheDefaultServerPort() {
+		InitializrFormModel model = this.service.defaultFormModel();
+		assertThat(fileEndingWith(this.service.explore(model), "/application.properties")).contains("server.port=8080");
+	}
+
+	@Test
+	void generatedPropertiesSetTheChosenServerPort() {
+		InitializrFormModel model = this.service.defaultFormModel();
+		model.setServerPort(9090);
+		assertThat(fileEndingWith(this.service.explore(model), "/application.properties")).contains("server.port=9090");
+	}
+
+	@Test
+	void generatedYamlSetsTheChosenServerPort() {
+		InitializrFormModel model = this.service.defaultFormModel();
+		model.setConfigurationFileFormat("yaml");
+		model.setServerPort(9090);
+		assertThat(fileEndingWith(this.service.explore(model), "/application.yaml")).contains("server:")
+			.contains("port: 9090");
+	}
+
+	private static String fileEndingWith(Map<String, String> files, String suffix) {
+		return files.entrySet()
+			.stream()
+			.filter((entry) -> entry.getKey().endsWith(suffix))
+			.map(Map.Entry::getValue)
+			.findFirst()
+			.orElseThrow(() -> new AssertionError("No file ending with " + suffix + " in " + files.keySet()));
+	}
+
+	@Test
 	void exploreReturnsTextContentForCommonFiles() {
 		InitializrFormModel model = this.service.defaultFormModel();
 		model.setType("maven-project");

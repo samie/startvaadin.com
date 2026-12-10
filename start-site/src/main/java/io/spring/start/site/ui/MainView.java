@@ -99,6 +99,7 @@ public class MainView extends AppLayout {
 		this.actionsBar.onShare(() -> new ShareDialog(this.model).open());
 		this.actionsBar.onBookmark(this::openBookmarkPrompt);
 		this.actionsBar.afterGenerate(this::recordHistory);
+		this.actionsBar.validateWith(() -> this.binder.validate().isOk());
 		setPrimarySection(Section.DRAWER);
 		buildDrawer();
 		// Start collapsed: History/Favorites are occasional actions and the drawer would

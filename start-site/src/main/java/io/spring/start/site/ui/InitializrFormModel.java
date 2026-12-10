@@ -47,6 +47,11 @@ public class InitializrFormModel {
 
 	private String exampleId;
 
+	/** The port the generated application listens on, written as {@code server.port}. */
+	public static final int DEFAULT_SERVER_PORT = 8080;
+
+	private Integer serverPort = DEFAULT_SERVER_PORT;
+
 	private Set<String> dependencies = new LinkedHashSet<>();
 
 	public String getType() {
@@ -144,6 +149,14 @@ public class InitializrFormModel {
 
 	public void setJavaVersion(String javaVersion) {
 		this.javaVersion = javaVersion;
+	}
+
+	public Integer getServerPort() {
+		return this.serverPort;
+	}
+
+	public void setServerPort(Integer serverPort) {
+		this.serverPort = serverPort;
 	}
 
 	public String getConfigurationFileFormat() {

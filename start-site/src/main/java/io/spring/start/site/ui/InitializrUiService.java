@@ -22,6 +22,7 @@ import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
+import io.spring.initializr.generator.project.ProjectDescription;
 import io.spring.initializr.generator.version.Version;
 import io.spring.initializr.metadata.DefaultMetadataElement;
 import io.spring.initializr.metadata.Dependency;
@@ -33,6 +34,7 @@ import io.spring.initializr.web.project.ProjectGenerationInvoker;
 import io.spring.initializr.web.project.ProjectGenerationResult;
 import io.spring.initializr.web.project.ProjectRequest;
 import io.spring.initializr.web.project.WebProjectRequest;
+import io.spring.start.site.extension.properties.ServerPortProjectDescription;
 import io.spring.start.site.stats.StatisticsService;
 import io.spring.start.site.ui.examples.Example;
 import io.spring.start.site.ui.examples.ExampleCatalog;
@@ -60,12 +62,31 @@ public class InitializrUiService {
 
 	private final ExampleOverlay exampleOverlay = new ExampleOverlay();
 
+	/** Request parameter that carries the server port from the form to generation. */
+	static final String SERVER_PORT_PARAMETER = "serverPort";
+
 	public InitializrUiService(InitializrMetadataProvider metadataProvider, ApplicationContext applicationContext) {
 		this.metadataProvider = metadataProvider;
-		this.invoker = new ProjectGenerationInvoker<>(applicationContext,
-				new DefaultProjectRequestToDescriptionConverter());
+		this.invoker = new ProjectGenerationInvoker<>(applicationContext, InitializrUiService::toDescription);
 		this.exampleInvoker = new ExampleProjectGenerationInvoker(applicationContext,
-				new DefaultProjectRequestToDescriptionConverter());
+				InitializrUiService::toDescription);
+	}
+
+	/**
+	 * Convert a request the standard way, into a description that also carries the server
+	 * port from the request's {@value #SERVER_PORT_PARAMETER} parameter.
+	 * @param request the request built from the form
+	 * @param metadata the metadata to resolve the request against
+	 * @return the project description
+	 */
+	private static ProjectDescription toDescription(ProjectRequest request, InitializrMetadata metadata) {
+		ServerPortProjectDescription description = new ServerPortProjectDescription();
+		new DefaultProjectRequestToDescriptionConverter().convert(request, description, metadata);
+		if (request instanceof WebProjectRequest webRequest
+				&& webRequest.getParameters().get(SERVER_PORT_PARAMETER) instanceof Integer port) {
+			description.setServerPort(port);
+		}
+		return description;
 	}
 
 	public InitializrMetadata getMetadata() {
@@ -224,6 +245,7 @@ public class InitializrUiService {
 		WebProjectRequest request = new WebProjectRequest();
 		request.initialize(getMetadata());
 		request.getParameters().put(StatisticsService.UI_ACTION_PARAMETER, uiAction);
+		request.getParameters().put(SERVER_PORT_PARAMETER, model.getServerPort());
 		request.setType(model.getType());
 		request.setLanguage(model.getLanguage());
 		request.setBootVersion(model.getBootVersion());

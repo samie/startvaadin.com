@@ -6,6 +6,7 @@
 package io.spring.start.site.ui;
 
 import java.io.ByteArrayInputStream;
+import java.util.function.BooleanSupplier;
 
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
@@ -43,6 +44,8 @@ public class ActionsBar extends HorizontalLayout {
 
 	private Runnable afterGenerate = () -> {
 	};
+
+	private BooleanSupplier formValid = () -> true;
 
 	public ActionsBar(InitializrUiService service, InitializrFormModel model) {
 		this.service = service;
@@ -87,8 +90,20 @@ public class ActionsBar extends HorizontalLayout {
 		};
 	}
 
+	/**
+	 * Check the form before Download and Explore run.
+	 * @param check returns {@code false}, and shows the field errors, when the form has
+	 * invalid values
+	 */
+	public void validateWith(BooleanSupplier check) {
+		this.formValid = (check != null) ? check : () -> true;
+	}
+
 	/** Build the zip in-JVM and trigger a browser download via a transient Anchor. */
 	public void generate() {
+		if (!this.formValid.getAsBoolean()) {
+			return;
+		}
 		try {
 			byte[] bytes = this.service.generateZip(this.model);
 			String filename = filenameFor(this.model);
@@ -111,6 +126,9 @@ public class ActionsBar extends HorizontalLayout {
 	}
 
 	public void explore() {
+		if (!this.formValid.getAsBoolean()) {
+			return;
+		}
 		try {
 			var files = this.service.explore(this.model);
 			new ExploreDialog(files).open();
