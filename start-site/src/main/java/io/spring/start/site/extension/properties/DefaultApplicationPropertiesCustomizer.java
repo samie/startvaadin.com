@@ -26,6 +26,10 @@ class DefaultApplicationPropertiesCustomizer implements ApplicationPropertiesCus
 
 	@Override
 	public void customize(ApplicationProperties properties) {
+		if (this.projectDescription instanceof ServerPortProjectDescription description
+				&& description.getServerPort() != null) {
+			properties.add("server.port", description.getServerPort());
+		}
 		String name = this.projectDescription.getName();
 		if (StringUtils.hasLength(name)) {
 			properties.add("spring.application.name", name);

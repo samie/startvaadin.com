@@ -13,6 +13,7 @@ import com.vaadin.flow.component.formlayout.FormLayout.ResponsiveStep;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.radiobutton.RadioButtonGroup;
+import com.vaadin.flow.component.textfield.IntegerField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import io.spring.initializr.metadata.DefaultMetadataElement;
@@ -61,11 +62,19 @@ public class ProjectFormSection extends VerticalLayout {
 		TextField name = new TextField("Name");
 		TextField description = new TextField("Description");
 		TextField packageName = new TextField("Package name");
+		IntegerField serverPort = new IntegerField("Server port");
+		serverPort.setMin(1);
+		serverPort.setMax(65535);
+		serverPort.setI18n(new IntegerField.IntegerFieldI18n().setMinErrorMessage("Use a port from 1 to 65535")
+			.setMaxErrorMessage("Use a port from 1 to 65535")
+			.setBadInputErrorMessage("Enter a port number"));
+		serverPort.setHelperText("Written to the application properties as server.port");
 		// Coordinates are code identifiers → monospace. Name/Description are prose.
 		group.addClassName("mono");
 		artifact.addClassName("mono");
 		packageName.addClassName("mono");
-		FormLayout metadata = new FormLayout(group, artifact, name, description, packageName);
+		serverPort.addClassName("mono");
+		FormLayout metadata = new FormLayout(group, artifact, name, description, packageName, serverPort);
 		metadata.setWidthFull();
 		add(metadata);
 
@@ -93,6 +102,9 @@ public class ProjectFormSection extends VerticalLayout {
 			.bind(InitializrFormModel::getDescription, InitializrFormModel::setDescription);
 		this.binder.forField(packageName)
 			.bind(InitializrFormModel::getPackageName, InitializrFormModel::setPackageName);
+		this.binder.forField(serverPort)
+			.asRequired("Enter a port number")
+			.bind(InitializrFormModel::getServerPort, InitializrFormModel::setServerPort);
 		this.binder.forField(packaging).bind(InitializrFormModel::getPackaging, InitializrFormModel::setPackaging);
 		this.binder.forField(javaVersion)
 			.bind(InitializrFormModel::getJavaVersion, InitializrFormModel::setJavaVersion);
