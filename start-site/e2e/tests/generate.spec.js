@@ -8,9 +8,9 @@ test.describe('Generating a project', () => {
     await gotoApp(page);
   });
 
-  test('Generate downloads a non-empty project zip named after the artifact', async ({ page }) => {
+  test('Download downloads a non-empty project zip named after the artifact', async ({ page }) => {
     const downloadPromise = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Generate', exact: true }).click();
+    await page.getByRole('button', { name: 'Download', exact: true }).click();
     const download = await downloadPromise;
 
     expect(download.suggestedFilename()).toBe('demo.zip');
@@ -24,11 +24,11 @@ test.describe('Generating a project', () => {
     await expect(page.getByText(/Downloading .*\.zip/)).toBeVisible();
   });
 
-  test('Generate works after adding a dependency', async ({ page }) => {
+  test('Download works after adding a dependency', async ({ page }) => {
     await addDependency(page, 'Spring Web');
 
     const downloadPromise = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Generate', exact: true }).click();
+    await page.getByRole('button', { name: 'Download', exact: true }).click();
     const download = await downloadPromise;
 
     expect(download.suggestedFilename()).toMatch(/\.zip$/);

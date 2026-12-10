@@ -20,8 +20,8 @@ import com.vaadin.flow.server.streams.DownloadHandler;
 import com.vaadin.flow.server.streams.DownloadResponse;
 
 /**
- * Bottom action row: Generate downloads the project zip; Explore opens the tree-view
- * dialog; the "..." menu hosts Share / Bookmark (wired in Steps 5–6).
+ * The project-wide action bar under both columns: Download builds and downloads the
+ * project zip, Explore opens the tree-view dialog, and More hosts Share and Bookmark.
  *
  * @author Vaadin UI Migration
  */
@@ -49,7 +49,7 @@ public class ActionsBar extends HorizontalLayout {
 		this.model = model;
 		setSpacing(true);
 		setAlignItems(FlexComponent.Alignment.CENTER);
-		this.generate = new Button("Generate", (event) -> generate());
+		this.generate = new Button("Download", (event) -> generate());
 		this.generate.addThemeVariants(ButtonVariant.PRIMARY);
 		this.explore = new Button("Explore", (event) -> explore());
 		this.more = new MenuBar();
@@ -79,7 +79,7 @@ public class ActionsBar extends HorizontalLayout {
 	}
 
 	/**
-	 * Register a callback to run after a successful Generate (e.g. to record history).
+	 * Register a callback to run after a successful Download (e.g. to record history).
 	 * @param callback fires once the zip bytes are queued for download.
 	 */
 	public void afterGenerate(Runnable callback) {
@@ -105,7 +105,7 @@ public class ActionsBar extends HorizontalLayout {
 			this.afterGenerate.run();
 		}
 		catch (RuntimeException ex) {
-			Notification.show("Generate failed: " + ex.getMessage())
+			Notification.show("Download failed: " + ex.getMessage())
 				.addThemeVariants(com.vaadin.flow.component.notification.NotificationVariant.ERROR);
 		}
 	}
