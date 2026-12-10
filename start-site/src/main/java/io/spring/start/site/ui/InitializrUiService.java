@@ -74,7 +74,7 @@ public class InitializrUiService {
 
 	public List<DefaultMetadataElement> getTypes() {
 		// Like start.spring.io, offer only full projects: the build-file-only types
-		// (pom.xml, build.gradle) would drop the Application UI template.
+		// (pom.xml, build.gradle) would drop the Application UI Sample Code template.
 		return getMetadata().getTypes()
 			.getContent()
 			.stream()

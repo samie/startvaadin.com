@@ -22,6 +22,7 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.html.Anchor;
+import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.Span;
@@ -313,11 +314,11 @@ public class MainView extends AppLayout {
 	}
 
 	/**
-	 * Responsive two-column content with exactly two states, driven by the
-	 * {@code .main-content} rules in {@code styles/app.css} (loaded via
-	 * {@link AppShell}): side by side the form (~60%) and the dependencies/actions panel
-	 * (~40%) each fill the window height and scroll internally; below {@code 44rem} the
-	 * panel stacks under the form at natural height and the page scrolls. The
+	 * Responsive two-column content with the project-wide action bar under it, driven by
+	 * the {@code .main-shell}/{@code .main-content} rules in {@code styles/app.css}
+	 * (loaded via {@link AppShell}): side by side the form (~60%) and the dependencies
+	 * panel (~40%) each fill the window height and scroll internally; below {@code 44rem}
+	 * the panel stacks under the form at natural height and the page scrolls. The
 	 * dependencies panel's tint comes from Aura's stock {@code aura-surface} class (its
 	 * border/radius live in the stylesheet); both follow the day/night toggle via CSS
 	 * {@code light-dark()}.
@@ -328,17 +329,18 @@ public class MainView extends AppLayout {
 		formColumn.setPadding(true);
 		formColumn.setSpacing(true);
 		formColumn.addClassNames("main-column", "main-column-form");
-		VerticalLayout rightColumn = new VerticalLayout(this.dependenciesSection, this.actionsBar);
+		VerticalLayout rightColumn = new VerticalLayout(this.dependenciesSection);
 		rightColumn.setPadding(true);
 		rightColumn.setSpacing(true);
 		rightColumn.addClassNames("main-column", "main-column-deps", "aura-surface");
-		// Let the dependencies area take the free space so the action bar sits below it
-		// rather than floating directly under the header (gh #5).
-		rightColumn.setFlexGrow(1, this.dependenciesSection);
-		rightColumn.setFlexGrow(0, this.actionsBar);
 		Main content = new Main(formColumn, rightColumn);
 		content.addClassName("main-content");
-		return content;
+		// Download, Explore and More act on the whole project, so they sit in a bar under
+		// both columns rather than inside the dependencies panel.
+		this.actionsBar.addClassName("main-actions");
+		Div shell = new Div(content, this.actionsBar);
+		shell.addClassName("main-shell");
+		return shell;
 	}
 
 	private void toggleTheme() {

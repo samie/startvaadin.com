@@ -134,13 +134,32 @@
  * the page itself never scrolls. Stacked (< 44rem): the dependencies pane drops
  * below the form, both take their natural height, and the page scrolls.
  */
+/* The content area: the two columns, then the project-wide action bar under them. */
+.main-shell {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	width: 100%;
+}
+
 .main-content {
 	display: flex;
 	flex-direction: row;
-	height: 100%;
+	flex: 1;
+	min-height: 0;
 	width: 100%;
 	box-sizing: border-box;
 	gap: var(--vaadin-gap-s, 0.5rem);
+}
+
+/* Download, Explore and More act on the whole project: a bar across both columns. */
+.main-actions {
+	flex: none;
+	box-sizing: border-box;
+	width: 100%;
+	padding: var(--vaadin-padding-m, 0.75rem) var(--vaadin-padding-l, 1rem);
+	border-top: 1px solid var(--vaadin-border-color-secondary);
+	background: var(--aura-surface-color-solid, var(--vaadin-background-color));
 }
 
 /* Panes fill the row height; min-height/min-width:0 let them shrink so their
@@ -170,10 +189,21 @@
 /* Stacked state: below the width where two 22rem columns fit side by side
    (44rem = 704px at the 16px media base). */
 @media (max-width: 44rem) {
-	.main-content {
-		flex-direction: column;
+	.main-shell {
 		height: auto;
 		min-height: 100%;
+	}
+
+	.main-content {
+		flex-direction: column;
+		flex: 1 0 auto;
+	}
+
+	/* Stacked, the page scrolls: keep Download in reach at the bottom of the screen. */
+	.main-actions {
+		position: sticky;
+		bottom: 0;
+		z-index: 1;
 	}
 
 	.main-content > .main-column {
