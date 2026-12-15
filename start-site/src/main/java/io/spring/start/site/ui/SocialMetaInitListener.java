@@ -9,7 +9,7 @@ import com.vaadin.flow.server.ServiceInitEvent;
 import com.vaadin.flow.server.VaadinRequest;
 import com.vaadin.flow.server.VaadinServiceInitListener;
 import com.vaadin.flow.server.communication.IndexHtmlResponse;
-import io.spring.start.site.StartConfigurationProperties;
+import io.spring.start.site.overlay.SiteProperties;
 import org.jsoup.nodes.DataNode;
 import org.jsoup.nodes.Element;
 
@@ -18,7 +18,7 @@ import org.jsoup.nodes.Element;
  * Open Graph and Twitter card tags, a canonical link, favicon/manifest links and
  * schema.org JSON-LD. Static assets are served from the server root, so asset links are
  * root-relative; canonical and {@code og:url} are absolute, built from the configured
- * public URL (see {@link StartConfigurationProperties#getPublicUrl()}).
+ * public URL (see {@link SiteProperties#getPublicUrl()}).
  *
  * @author Sami Ekblad
  */
@@ -30,7 +30,7 @@ public class SocialMetaInitListener implements VaadinServiceInitListener {
 
 	private final String baseUrl;
 
-	public SocialMetaInitListener(StartConfigurationProperties properties) {
+	public SocialMetaInitListener(SiteProperties properties) {
 		this.baseUrl = properties.getPublicUrl().replaceAll("/+$", "");
 	}
 

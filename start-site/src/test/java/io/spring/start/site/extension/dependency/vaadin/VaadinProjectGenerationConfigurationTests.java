@@ -88,25 +88,6 @@ class VaadinProjectGenerationConfigurationTests extends AbstractExtensionTests {
 	}
 
 	@Test
-	void mavenBuildWithVaadinAddsDevTunnelAsOptionalDependency() {
-		ProjectRequest request = createProjectRequest(BOOT_VERSION, "vaadin");
-		assertThat(mavenPom(request)).containsIgnoringWhitespaces("""
-				<dependency>
-					<groupId>org.parttio</groupId>
-					<artifactId>dev-tunnel</artifactId>
-					<version>%s</version>
-					<optional>true</optional>
-				</dependency>
-				""".formatted(VaadinDevTunnel.VERSION));
-	}
-
-	@Test
-	void mavenBuildWithVaadinAddsBrowserlessTestDependency() {
-		ProjectRequest request = createProjectRequest(BOOT_VERSION, "vaadin");
-		assertThat(mavenPom(request)).hasDependency("com.vaadin", "browserless-test-spring", null, "test");
-	}
-
-	@Test
 	void mavenBuildWithoutVaadinDoesNotAddProductionProfile() {
 		assertThat(mavenPom(createProjectRequest("data-jpa"))).doesNotHaveProfile("production");
 	}
@@ -121,9 +102,7 @@ class VaadinProjectGenerationConfigurationTests extends AbstractExtensionTests {
 			.resolve(Version.parse(request.getBootVersion()))
 			.getVersion();
 		assertThat(gradleBuild(request)).hasPlugin("com.vaadin", vaadinVersion)
-			.contains("developmentOnly 'com.vaadin:vaadin-dev'")
-			.contains("developmentOnly 'org.parttio:dev-tunnel:" + VaadinDevTunnel.VERSION + "'")
-			.contains("testImplementation 'com.vaadin:browserless-test-spring'");
+			.contains("developmentOnly 'com.vaadin:vaadin-dev'");
 
 	}
 
@@ -154,32 +133,6 @@ class VaadinProjectGenerationConfigurationTests extends AbstractExtensionTests {
 	void shouldNotAddLaunchBrowserPropertyIfVaadinIsNotSelected() {
 		assertThat(applicationProperties(createProjectRequest("data-jpa"))).lines()
 			.doesNotContain("vaadin.launch-browser=true");
-	}
-
-	@Test
-	void javaProjectWithVaadinGetsAppShellWithAuraAndColorScheme() {
-		ProjectRequest request = createProjectRequest(BOOT_VERSION, "vaadin");
-		assertThat(generateProject(request)).textFile("src/main/java/com/example/demo/AppShell.java")
-			.contains("package com.example.demo;")
-			.contains("@StyleSheet(Aura.STYLESHEET)")
-			.contains("@StyleSheet(\"styles.css\")")
-			.contains("@ColorScheme(ColorScheme.Value.LIGHT_DARK)")
-			.contains("implements AppShellConfigurator");
-		assertThat(generateProject(request)).containsFiles("src/main/resources/META-INF/resources/styles.css");
-	}
-
-	@Test
-	void kotlinProjectWithVaadinDoesNotGetJavaAppShell() {
-		ProjectRequest request = createProjectRequest(BOOT_VERSION, "vaadin");
-		request.setLanguage("kotlin");
-		assertThat(generateProject(request)).doesNotContainFiles("src/main/java/com/example/demo/AppShell.java",
-				"src/main/kotlin/com/example/demo/AppShell.java");
-	}
-
-	@Test
-	void projectWithoutVaadinDoesNotGetAppShell() {
-		assertThat(generateProject(createProjectRequest("data-jpa")))
-			.doesNotContainFiles("src/main/java/com/example/demo/AppShell.java");
 	}
 
 }

@@ -54,3 +54,23 @@ initializr:
           links:
             - rel: reference
               href: https://vaadin.com/directory/component/svg-vizualizations
+
+# Upstream entries this fork replaces, so application.yml can stay identical to upstream.
+# Each override must name an entry that exists upstream (checked at startup).
+#
+# Vaadin: the fork owns the version, ahead of upstream, for security fixes in the
+# templates. Each mapping takes the newest patch of its minor; .local/upgrade-pins.py
+# keeps them current and reports new minors. A new minor can raise the Spring Boot
+# baseline, so it gets a range of its own; ranges must leave no gap (milestones too).
+overrides:
+  env:
+    boms:
+      vaadin:
+        groupId: com.vaadin
+        artifactId: vaadin-bom
+        versionProperty: vaadin.version
+        mappings:
+          - compatibilityRange: "[4.1.0,4.2.0-M1)"
+            version: 25.3.10
+          - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+            version: 25.4.0

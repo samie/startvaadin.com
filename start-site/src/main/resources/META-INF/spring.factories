@@ -1,0 +1,12 @@
+# Registrations of the Vaadin overlay. Upstream start.spring.io has no spring.factories, so
+# keeping them here (rather than in the upstream .imports files) means an upstream sync
+# never conflicts with them. Initializr reads ProjectGenerationConfiguration entries from
+# both places.
+
+org.springframework.boot.EnvironmentPostProcessor=\
+io.spring.start.site.overlay.OverlayEnvironmentPostProcessor
+
+io.spring.initializr.generator.project.ProjectGenerationConfiguration=\
+io.spring.start.site.extension.build.maven.MavenOverlayProjectGenerationConfiguration,\
+io.spring.start.site.extension.dependency.vaadin.VaadinOverlayProjectGenerationConfiguration,\
+io.spring.start.site.extension.properties.ServerPortProjectGenerationConfiguration

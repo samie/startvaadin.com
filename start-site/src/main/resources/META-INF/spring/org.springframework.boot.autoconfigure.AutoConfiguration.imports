@@ -1,1 +1,2 @@
 io.spring.start.site.extra.ExtraDependenciesAutoConfiguration
+io.spring.start.site.overlay.SiteAutoConfiguration

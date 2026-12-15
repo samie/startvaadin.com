@@ -37,7 +37,7 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import io.spring.start.site.StartConfigurationProperties;
+import io.spring.start.site.overlay.SiteProperties;
 import io.spring.start.site.ui.Preferences.Entry;
 import io.spring.start.site.ui.examples.Example;
 import io.spring.start.site.ui.examples.ExampleCatalog;
@@ -79,7 +79,7 @@ public class MainView extends AppLayout {
 
 	private boolean darkMode = true;
 
-	public MainView(InitializrUiService service, Preferences preferences, StartConfigurationProperties properties) {
+	public MainView(InitializrUiService service, Preferences preferences, SiteProperties properties) {
 		this.service = service;
 		this.preferences = preferences;
 		this.tutorialUrl = Branding.tutorialUrl(properties.getPublicUrl());

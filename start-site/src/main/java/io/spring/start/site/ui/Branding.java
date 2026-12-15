@@ -45,7 +45,7 @@ final class Branding {
 	 * {@code utm_source}, so analytics reflect the real URL the visitor was on rather
 	 * than a guessed/hardcoded one.
 	 * @param publicUrl the deployment's public base URL (see
-	 * {@code StartConfigurationProperties#getPublicUrl()})
+	 * {@code SiteProperties#getPublicUrl()})
 	 * @return the tutorial URL with {@code utm_source} set to the public URL's host
 	 */
 	static String tutorialUrl(String publicUrl) {

@@ -37,7 +37,7 @@ import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouteAlias;
 import com.vaadin.flow.router.RouterLink;
 import com.vaadin.flow.shared.Registration;
-import io.spring.start.site.StartConfigurationProperties;
+import io.spring.start.site.overlay.SiteProperties;
 import io.spring.start.site.stats.Count;
 import io.spring.start.site.stats.JvmMetrics;
 import io.spring.start.site.stats.StatisticsService;
@@ -113,7 +113,7 @@ public final class StatisticsView extends AppLayout {
 	private Registration pollRegistration;
 
 	public StatisticsView(StatisticsService statistics, JvmMetrics jvmMetrics, InitializrUiService service,
-			Preferences preferences, StartConfigurationProperties properties) {
+			Preferences preferences, SiteProperties properties) {
 		this.statistics = statistics;
 		this.jvmMetrics = jvmMetrics;
 		this.service = service;

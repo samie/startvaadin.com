@@ -7,6 +7,8 @@ package io.spring.start.site.extra;
 
 import java.io.IOException;
 
+import io.spring.initializr.generator.version.Version;
+import io.spring.initializr.metadata.BillOfMaterials;
 import io.spring.initializr.metadata.Dependency;
 import io.spring.initializr.metadata.DependencyGroup;
 import io.spring.initializr.metadata.InitializrMetadata;
@@ -71,6 +73,28 @@ class ExtraDependenciesTests {
 		InitializrMetadataBuilder builder = InitializrMetadataBuilder.fromInitializrProperties(upstream())
 			.withCustomizer(new ExtraDependencies(clashing));
 		assertThatIllegalStateException().isThrownBy(builder::build).withMessageContaining("'vaadin'");
+	}
+
+	@Test
+	void vaadinBomOverridesTheStartSpringIoMapping() throws IOException {
+		InitializrMetadata metadata = InitializrMetadataBuilder.fromInitializrProperties(upstream())
+			.withCustomizer(this.extras)
+			.build();
+		BillOfMaterials vaadin = metadata.getConfiguration().getEnv().getBoms().get("vaadin");
+		assertThat(vaadin.getMappings()).isNotEmpty();
+		BillOfMaterials.Mapping newest = vaadin.getMappings().get(vaadin.getMappings().size() - 1);
+		assertThat(vaadin.resolve(Version.parse("4.2.0")).getVersion()).isEqualTo(newest.getVersion());
+		assertThat(vaadin.resolve(Version.parse("4.2.0-M1"))).isNotNull();
+		assertThat(vaadin.resolve(Version.parse("4.1.0"))).isNotNull();
+	}
+
+	@Test
+	void bomOverrideOfUnknownBomIsRejected() throws IOException {
+		InitializrProperties overrides = new InitializrProperties();
+		overrides.getEnv().getBoms().put("no-such-bom", BillOfMaterials.create("com.example", "example-bom", "1.0.0"));
+		InitializrMetadataBuilder builder = InitializrMetadataBuilder.fromInitializrProperties(upstream())
+			.withCustomizer(new ExtraDependencies(new InitializrProperties(), overrides));
+		assertThatIllegalStateException().isThrownBy(builder::build).withMessageContaining("'no-such-bom'");
 	}
 
 	private static InitializrProperties upstream() throws IOException {

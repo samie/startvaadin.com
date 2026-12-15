@@ -12,28 +12,18 @@ import java.nio.file.Path;
 import io.spring.initializr.versionresolver.MavenVersionResolver;
 import io.spring.start.site.container.SimpleDockerServiceResolver;
 import io.spring.start.site.project.ProjectDescriptionCustomizerConfiguration;
-import io.spring.start.site.stats.JvmMetrics;
-import io.spring.start.site.stats.StatisticsService;
 import io.spring.start.site.support.CacheableMavenVersionResolver;
 import io.spring.start.site.support.StartInitializrMetadataUpdateStrategy;
-import io.spring.start.site.ui.ArrivalStatisticsInitListener;
-import io.spring.start.site.ui.InitializrUiService;
-import io.spring.start.site.ui.Preferences;
-import io.spring.start.site.ui.SocialMetaInitListener;
-import io.spring.start.site.ui.examples.TemplateLinkController;
-import io.spring.start.site.web.RootForwardingFilter;
+import io.spring.start.site.web.HomeController;
 import tools.jackson.databind.json.JsonMapper;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
-import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
-import org.springframework.core.Ordered;
 import org.springframework.http.HttpHeaders;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.util.StringUtils;
@@ -54,6 +44,11 @@ public class StartApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(StartApplication.class, args);
+	}
+
+	@Bean
+	public HomeController homeController() {
+		return new HomeController();
 	}
 
 	@Bean
@@ -79,52 +74,6 @@ public class StartApplication {
 	@Bean
 	public SimpleDockerServiceResolver dockerServiceResolver() {
 		return new SimpleDockerServiceResolver();
-	}
-
-	@Bean
-	public InitializrUiService initializrUiService(
-			io.spring.initializr.metadata.InitializrMetadataProvider metadataProvider,
-			ApplicationContext applicationContext) {
-		return new InitializrUiService(metadataProvider, applicationContext);
-	}
-
-	@Bean
-	public TemplateLinkController templateLinkController() {
-		return new TemplateLinkController();
-	}
-
-	@Bean
-	public Preferences preferences(JsonMapper jsonMapper) {
-		return new Preferences(jsonMapper);
-	}
-
-	@Bean
-	public StatisticsService statisticsService(JsonMapper jsonMapper, StartConfigurationProperties properties) {
-		return new StatisticsService(jsonMapper, properties.getStatistics().getFile());
-	}
-
-	@Bean
-	public JvmMetrics jvmMetrics() {
-		return new JvmMetrics();
-	}
-
-	@Bean
-	public FilterRegistrationBean<RootForwardingFilter> rootForwardingFilter() {
-		FilterRegistrationBean<RootForwardingFilter> registration = new FilterRegistrationBean<>(
-				new RootForwardingFilter());
-		registration.addUrlPatterns("/*");
-		registration.setOrder(Ordered.HIGHEST_PRECEDENCE);
-		return registration;
-	}
-
-	@Bean
-	public SocialMetaInitListener socialMetaInitListener(StartConfigurationProperties properties) {
-		return new SocialMetaInitListener(properties);
-	}
-
-	@Bean
-	public ArrivalStatisticsInitListener arrivalStatisticsInitListener(StatisticsService statisticsService) {
-		return new ArrivalStatisticsInitListener(statisticsService);
 	}
 
 }

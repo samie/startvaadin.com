@@ -8,9 +8,11 @@ package io.spring.start.site.extra;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import io.spring.initializr.metadata.BillOfMaterials;
 import io.spring.initializr.metadata.Dependency;
 import io.spring.initializr.metadata.DependencyGroup;
 import io.spring.initializr.metadata.InitializrConfiguration.Env;
@@ -28,6 +30,11 @@ import org.springframework.core.io.Resource;
  * of their own, in the same format as the {@code initializr} section of
  * {@code application.yml}, and merged into the Initializr metadata so that the upstream
  * catalog stays untouched.
+ * <p>
+ * The same file can also replace upstream BOMs, under {@code overrides.env.boms}. This is
+ * how the fork keeps its own Vaadin version without editing {@code application.yml}. An
+ * override must name a BOM upstream defines, so a renamed or removed upstream entry fails
+ * at startup instead of being silently ignored.
  *
  * @author Sami Ekblad
  */
@@ -40,8 +47,15 @@ public class ExtraDependencies implements InitializrMetadataCustomizer {
 
 	private final InitializrProperties properties;
 
+	private final InitializrProperties overrides;
+
 	ExtraDependencies(InitializrProperties properties) {
+		this(properties, new InitializrProperties());
+	}
+
+	ExtraDependencies(InitializrProperties properties, InitializrProperties overrides) {
 		this.properties = properties;
+		this.overrides = overrides;
 	}
 
 	/**
@@ -54,7 +68,8 @@ public class ExtraDependencies implements InitializrMetadataCustomizer {
 			Binder binder = new Binder(
 					ConfigurationPropertySources.from(new YamlPropertySourceLoader().load(LOCATION, resource)));
 			return new ExtraDependencies(
-					binder.bind("initializr", InitializrProperties.class).orElseGet(InitializrProperties::new));
+					binder.bind("initializr", InitializrProperties.class).orElseGet(InitializrProperties::new),
+					binder.bind("overrides", InitializrProperties.class).orElseGet(InitializrProperties::new));
 		}
 		catch (IOException ex) {
 			throw new UncheckedIOException(ex);
@@ -68,7 +83,18 @@ public class ExtraDependencies implements InitializrMetadataCustomizer {
 		Env env = metadata.getConfiguration().getEnv();
 		this.properties.getEnv().getBoms().forEach(env.getBoms()::putIfAbsent);
 		this.properties.getEnv().getRepositories().forEach(env.getRepositories()::putIfAbsent);
+		overrideBoms(env.getBoms(), this.overrides.getEnv().getBoms());
 		metadata.getDependencies().merge(groups);
+	}
+
+	private static void overrideBoms(Map<String, BillOfMaterials> boms, Map<String, BillOfMaterials> overrides) {
+		overrides.forEach((id, bom) -> {
+			if (!boms.containsKey(id)) {
+				throw new IllegalStateException(
+						"BOM override '" + id + "' does not match a start.spring.io BOM, check its id upstream");
+			}
+			boms.put(id, bom);
+		});
 	}
 
 	// Initializr would silently skip a group whose name is already taken
