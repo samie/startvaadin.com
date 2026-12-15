@@ -19,6 +19,14 @@
 			.local/upgrade-pins.py. -->
 		<vaadin-agent-skills.ref>c0645a9fe3770ce30a86167bf265c4ed105ad2d4</vaadin-agent-skills.ref>
 		<vaadin-agent-skills.dir>${project.build.directory}/generated-resources/agent-skills</vaadin-agent-skills.dir>
+		<!-- Site name and version shown by BuildInfo in the drawer, as
+			major.minor.build; the build number is the git commit count. Filtered into
+			site-build-info.properties, which application.build.* is bound from. -->
+		<site.name>Vaadin Initializr</site.name>
+		<site.version.major>1</site.version.major>
+		<site.version.minor>0</site.version.minor>
+		<site.build.date>${maven.build.timestamp}</site.build.date>
+		<maven.build.timestamp.format>yyyy-MM-dd</maven.build.timestamp.format>
 	</properties>
 
 	<dependencyManagement>
@@ -218,6 +226,21 @@
 							<resources>
 								<resource>
 									<directory>${vaadin-agent-skills.dir}</directory>
+								</resource>
+							</resources>
+						</configuration>
+					</execution>
+					<execution>
+						<id>add-site-build-info</id>
+						<phase>generate-resources</phase>
+						<goals>
+							<goal>add-resource</goal>
+						</goals>
+						<configuration>
+							<resources>
+								<resource>
+									<directory>src/main/resources-filtered</directory>
+									<filtering>true</filtering>
 								</resource>
 							</resources>
 						</configuration>

@@ -23,6 +23,13 @@ public class SiteProperties {
 	private final Statistics statistics = new Statistics();
 
 	/**
+	 * Build information of the site, shown in the drawer. Filled from
+	 * {@code site-build-info.properties}, which the build filters from
+	 * {@code start-site/pom.xml}.
+	 */
+	private final Build build = new Build();
+
+	/**
 	 * Public base URL of the deployed site, used to build absolute canonical, Open Graph
 	 * and Twitter URLs for social sharing and SEO. A trailing slash is ignored.
 	 */
@@ -30,6 +37,10 @@ public class SiteProperties {
 
 	public Statistics getStatistics() {
 		return this.statistics;
+	}
+
+	public Build getBuild() {
+		return this.build;
 	}
 
 	public String getPublicUrl() {
@@ -68,6 +79,62 @@ public class SiteProperties {
 
 		public void setPollIntervalSeconds(int pollIntervalSeconds) {
 			this.pollIntervalSeconds = pollIntervalSeconds;
+		}
+
+	}
+
+	public static class Build {
+
+		/**
+		 * Application name.
+		 */
+		private String name = "Vaadin Initializr";
+
+		/**
+		 * Version, as major.minor.build.
+		 */
+		private String version;
+
+		/**
+		 * Abbreviated id of the commit the site was built from.
+		 */
+		private String commit;
+
+		/**
+		 * Date the site was built.
+		 */
+		private String date;
+
+		public String getName() {
+			return this.name;
+		}
+
+		public void setName(String name) {
+			this.name = name;
+		}
+
+		public String getVersion() {
+			return this.version;
+		}
+
+		public void setVersion(String version) {
+			this.version = version;
+		}
+
+		public String getCommit() {
+			return this.commit;
+		}
+
+		public void setCommit(String commit) {
+			this.commit = commit;
+		}
+
+		public String getDate() {
+			return this.date;
+		}
+
+		public void setDate(String date) {
+			this.date = date;
 		}
 
 	}

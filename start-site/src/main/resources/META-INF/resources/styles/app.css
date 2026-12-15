@@ -457,6 +457,19 @@
 	--vaadin-icon-size: 1.5rem;
 }
 
+/* Build information below the GitHub link: small, dimmed, aligned with the button
+   labels' inset. */
+.build-info {
+	display: flex;
+	flex-direction: column;
+	padding-inline: var(--vaadin-padding-s, 0.5rem);
+	font-size: var(--aura-font-size-xs);
+	line-height: var(--aura-line-height-xs);
+	color: var(--vaadin-text-color-disabled);
+	font-variant-numeric: tabular-nums;
+	user-select: text;
+}
+
 /* File preview in the Explore dialog. */
 .explore-file-content {
 	box-sizing: border-box;

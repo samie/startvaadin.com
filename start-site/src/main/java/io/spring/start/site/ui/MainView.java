@@ -69,6 +69,8 @@ public class MainView extends AppLayout {
 
 	private final ActionsBar actionsBar;
 
+	private final BuildInfo buildInfo;
+
 	private final Button themeToggle;
 
 	private final String tutorialUrl;
@@ -81,6 +83,7 @@ public class MainView extends AppLayout {
 
 	public MainView(InitializrUiService service, Preferences preferences, SiteProperties properties) {
 		this.service = service;
+		this.buildInfo = new BuildInfo(properties.getBuild());
 		this.preferences = preferences;
 		this.tutorialUrl = Branding.tutorialUrl(properties.getPublicUrl());
 		this.model = service.defaultFormModel();
@@ -282,7 +285,7 @@ public class MainView extends AppLayout {
 		drawer.setHeightFull();
 		// Anchor the repository link to the bottom of the drawer.
 		repository.getStyle().set("margin-top", "auto");
-		drawer.add(repository);
+		drawer.add(repository, this.buildInfo);
 		addToDrawer(drawer);
 	}
 

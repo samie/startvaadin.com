@@ -31,6 +31,16 @@ class OverlayEnvironmentPostProcessorTests {
 	}
 
 	@Test
+	void buildInfoIsFilteredFromThePom() {
+		StandardEnvironment environment = new StandardEnvironment();
+		new OverlayEnvironmentPostProcessor().postProcessEnvironment(environment, new SpringApplication());
+		assertThat(environment.getProperty("application.build.name")).isEqualTo("Vaadin Initializr");
+		assertThat(environment.getProperty("application.build.version")).matches("\\d+\\.\\d+\\.\\d+");
+		assertThat(environment.getProperty("application.build.commit")).matches("[0-9a-f]{7,}");
+		assertThat(environment.getProperty("application.build.date")).matches("\\d{4}-\\d{2}-\\d{2}");
+	}
+
+	@Test
 	void anyOtherSourceOverridesTheOverlay() {
 		StandardEnvironment environment = new StandardEnvironment();
 		environment.getPropertySources()
