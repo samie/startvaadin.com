@@ -15,8 +15,11 @@ import org.springframework.core.annotation.Order;
 
 /**
  * Writes the server port chosen in the UI (see {@link ServerPortProjectDescription}) to
- * the generated application properties. Registered in {@code META-INF/spring.factories}
- * so the upstream {@code DefaultApplicationPropertiesCustomizer} stays untouched.
+ * the generated application properties as the default of a {@code PORT} environment
+ * variable ({@code server.port=${PORT:8080}}), as Vaadin's own starters do, so hosting
+ * platforms that assign the port can still override it. Registered in
+ * {@code META-INF/spring.factories} so the upstream
+ * {@code DefaultApplicationPropertiesCustomizer} stays untouched.
  *
  * @author Sami Ekblad
  */
@@ -29,7 +32,7 @@ class ServerPortProjectGenerationConfiguration {
 	ApplicationPropertiesCustomizer serverPortApplicationPropertiesCustomizer(ProjectDescription description) {
 		return (properties) -> {
 			if (description instanceof ServerPortProjectDescription serverPort && serverPort.getServerPort() != null) {
-				properties.add("server.port", serverPort.getServerPort());
+				properties.add("server.port", "${PORT:" + serverPort.getServerPort() + "}");
 			}
 		};
 	}

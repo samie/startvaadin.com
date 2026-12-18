@@ -99,14 +99,16 @@ class InitializrUiServiceTests {
 	@Test
 	void generatedPropertiesSetTheDefaultServerPort() {
 		InitializrFormModel model = this.service.defaultFormModel();
-		assertThat(fileEndingWith(this.service.explore(model), "/application.properties")).contains("server.port=8080");
+		assertThat(fileEndingWith(this.service.explore(model), "/application.properties"))
+			.contains("server.port=${PORT:8080}");
 	}
 
 	@Test
 	void generatedPropertiesSetTheChosenServerPort() {
 		InitializrFormModel model = this.service.defaultFormModel();
 		model.setServerPort(9090);
-		assertThat(fileEndingWith(this.service.explore(model), "/application.properties")).contains("server.port=9090");
+		assertThat(fileEndingWith(this.service.explore(model), "/application.properties"))
+			.contains("server.port=${PORT:9090}");
 	}
 
 	@Test
@@ -115,7 +117,7 @@ class InitializrUiServiceTests {
 		model.setConfigurationFileFormat("yaml");
 		model.setServerPort(9090);
 		assertThat(fileEndingWith(this.service.explore(model), "/application.yaml")).contains("server:")
-			.contains("port: 9090");
+			.contains("port: ${PORT:9090}");
 	}
 
 	private static String fileEndingWith(Map<String, String> files, String suffix) {

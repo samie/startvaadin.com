@@ -80,4 +80,18 @@ class VaadinOverlayProjectGenerationConfigurationTests extends AbstractExtension
 			.doesNotContainFiles("src/main/java/com/example/demo/AppShell.java");
 	}
 
+	@Test
+	void projectWithVaadinQuietsAtmosphereLoggingAndLaunchesBrowser() {
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "vaadin");
+		assertThat(generateProject(request)).textFile("src/main/resources/application.properties")
+			.containsSubsequence("logging.level.org.atmosphere=warn", "vaadin.launch-browser=true");
+	}
+
+	@Test
+	void projectWithoutVaadinDoesNotQuietAtmosphereLogging() {
+		assertThat(generateProject(createProjectRequest("data-jpa")))
+			.textFile("src/main/resources/application.properties")
+			.doesNotContain("org.atmosphere");
+	}
+
 }

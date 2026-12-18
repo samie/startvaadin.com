@@ -23,7 +23,6 @@ import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
@@ -291,17 +290,7 @@ public class MainView extends AppLayout {
 
 	private void buildNavbar() {
 		DrawerToggle toggle = new DrawerToggle();
-		// Two-tone wordmark with a "PRO" badge; see the .app-logo rules in
-		// styles/app.css (Orbitron display font, Aura accent/text tokens).
-		H1 title = new H1();
-		title.addClassName("app-logo");
-		Span brand = new Span("Vaadin");
-		brand.addClassName("app-logo-brand");
-		Span product = new Span("Initializr");
-		product.addClassName("app-logo-product");
-		Span badge = new Span("PRO");
-		badge.addClassName("app-logo-badge");
-		title.add(brand, product, badge);
+		AppLogo title = new AppLogo();
 		// Visible headline that mirrors the social/SEO description; hidden on narrow
 		// screens via the .app-tagline rules in styles/app.css.
 		Span tagline = new Span(Branding.TAGLINE);

@@ -68,7 +68,7 @@ public class ProjectFormSection extends VerticalLayout {
 		serverPort.setI18n(new IntegerField.IntegerFieldI18n().setMinErrorMessage("Use a port from 1 to 65535")
 			.setMaxErrorMessage("Use a port from 1 to 65535")
 			.setBadInputErrorMessage("Enter a port number"));
-		serverPort.setHelperText("Written to the application properties as server.port");
+		serverPort.setHelperText("Default of server.port; the PORT environment variable overrides it");
 		// Coordinates are code identifiers → monospace. Name/Description are prose.
 		group.addClassName("mono");
 		artifact.addClassName("mono");

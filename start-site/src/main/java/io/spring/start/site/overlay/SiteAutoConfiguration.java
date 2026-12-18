@@ -10,9 +10,11 @@ import io.spring.start.site.stats.JvmMetrics;
 import io.spring.start.site.stats.StatisticsService;
 import io.spring.start.site.ui.ArrivalStatisticsInitListener;
 import io.spring.start.site.ui.InitializrUiService;
+import io.spring.start.site.ui.NotFoundStatusInitListener;
 import io.spring.start.site.ui.Preferences;
 import io.spring.start.site.ui.SocialMetaInitListener;
 import io.spring.start.site.ui.examples.TemplateLinkController;
+import io.spring.start.site.web.LegacyUiRedirectFilter;
 import io.spring.start.site.web.RootForwardingFilter;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -67,6 +69,20 @@ public class SiteAutoConfiguration {
 		registration.addUrlPatterns("/*");
 		registration.setOrder(Ordered.HIGHEST_PRECEDENCE);
 		return registration;
+	}
+
+	@Bean
+	FilterRegistrationBean<LegacyUiRedirectFilter> legacyUiRedirectFilter() {
+		FilterRegistrationBean<LegacyUiRedirectFilter> registration = new FilterRegistrationBean<>(
+				new LegacyUiRedirectFilter());
+		registration.addUrlPatterns("/ui", "/ui/*");
+		registration.setOrder(Ordered.HIGHEST_PRECEDENCE);
+		return registration;
+	}
+
+	@Bean
+	NotFoundStatusInitListener notFoundStatusInitListener() {
+		return new NotFoundStatusInitListener();
 	}
 
 	@Bean
